@@ -10,7 +10,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import jakarta.servlet.http.HttpSession;   // ✅ SESSION IMPORT
+import jakarta.servlet.http.HttpSession;
 
 import java.io.File;
 import java.util.HashMap;
@@ -27,17 +27,13 @@ public class FormController {
     @Autowired
     private PanSubmissionService panSubmissionService;
 
-    // ===============================
-    // HOME
-    // ===============================
+
     @GetMapping("/")
     public String home(Model model) {
         return "index";
     }
 
-    // ===============================
-    // OCR AADHAAR API (AUTO‑FILL CHAT)
-    // ===============================
+
     @PostMapping("/ocr-aadhaar")
     @ResponseBody
     public Map<String, String> ocrAadhaar(@RequestParam("file") MultipartFile file) throws Exception {
@@ -66,7 +62,7 @@ public class FormController {
         data.put("name", extractName(text));
         data.put("dob", extractDob(text));
         data.put("aadhaar", extractAadhaar(text));
-        data.put("rawText", text);   // 🔍 DEBUG
+        data.put("rawText", text);
 
 
         if (data.get("aadhaar").isEmpty()) {
@@ -79,9 +75,7 @@ public class FormController {
 
     }
 
-    // ===============================
-    // PDF GENERATION + SAVE SUBMISSION
-    // ===============================
+
     @PostMapping("/generate-pdf")
     @ResponseBody
     public String generatePdf(
@@ -97,7 +91,7 @@ public class FormController {
         map.put("mobile", mobile);
         map.put("aadhaar", aadhaar);
 
-        // ✅ SAVE submission for Admin Dashboard
+
         panSubmissionService.save(
                 new PanSubmission(name, dob, mobile, aadhaar)
         );
@@ -106,9 +100,7 @@ public class FormController {
         return "✅ Form PDF Generated successfully!";
     }
 
-    // ===============================
-    // 🔐 PROTECTED ADMIN DASHBOARD
-    // ===============================
+
     @GetMapping("/admin")
     public String adminDashboard(Model model, HttpSession session) {
 
@@ -122,17 +114,13 @@ public class FormController {
         return "admin";
     }
 
-    // ===============================
-    // 🔐 ADMIN LOGIN PAGE
-    // ===============================
+
     @GetMapping("/admin-login")
     public String adminLoginPage() {
         return "admin-login";
     }
 
-    // ===============================
-    // 🔐 ADMIN LOGIN CHECK
-    // ===============================
+
     @PostMapping("/admin-login")
     public String adminLogin(
             @RequestParam String username,
@@ -149,36 +137,32 @@ public class FormController {
         }
     }
 
-    // ===============================
-    // HELPER METHODS (OCR)
-    // ===============================
+
     private String extractName(String text) {
 
         for (String line : text.split("\\n")) {
 
             line = line.trim();
 
-            // Ignore useless lines
+
             if (line.length() < 4) continue;
-            if (line.matches(".*\\d.*")) continue; // skip numbers
+            if (line.matches(".*\\d.*")) continue;
             if (line.toLowerCase().contains("government")) continue;
             if (line.toLowerCase().contains("india")) continue;
             if (line.toLowerCase().contains("dob")) continue;
             if (line.toLowerCase().contains("year")) continue;
 
-            // Accept alphabetic names
+
             if (line.matches("[A-Za-z ]+")) {
                 return line;
             }
         }
         return "";
     }
-    // ===============================
-// 🚪 ADMIN LOGOUT
-// ===============================
+
     @GetMapping("/admin-logout")
     public String adminLogout(HttpSession session) {
-        session.invalidate();   // clear admin session
+        session.invalidate();
         return "redirect:/admin-login";
     }
     private String extractDob(String text) {

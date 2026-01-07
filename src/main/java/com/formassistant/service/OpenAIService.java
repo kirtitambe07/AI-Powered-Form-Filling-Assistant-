@@ -5,7 +5,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class OpenAIService {
 
-    // 🔹 SIMULATED AI (NO API, NO BILLING)
     public String askAI(String userMessage) {
 
         userMessage = userMessage.toLowerCase();
@@ -25,7 +24,7 @@ public class OpenAIService {
         return "✅ PAN form data received successfully. Please verify details before submission.";
     }
 
-    // 🔹 RAG + AI (still works, but simulated)
+
     public String getRagResponse(String question, String context) {
         return askAI(question + " " + context);
     }

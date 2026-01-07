@@ -1,14 +1,12 @@
-// 🌐 Detect language
+
 const urlParams = new URLSearchParams(window.location.search);
 const lang = urlParams.get("lang") || "en";
 
-// 🔢 State
 let step = -1;
 let currentForm = null; // "PAN" or "VOTER"
 let panFormData = {};
 let voterFormData = {};
 
-// 🌍 Texts
 const texts = {
   en: {
     title: "AI Government Form Assistant",
@@ -55,13 +53,11 @@ const texts = {
 const panQuestions = texts[lang].panQuestions;
 const voterQuestions = texts[lang].voterQuestions;
 
-// ✅ DOM SAFE LOAD
 document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("title").innerText = texts[lang].title;
   addMessage(texts[lang].greeting, "bot");
 });
 
-// 📨 Send message
 function sendMessage(voiceText = null) {
   const input = document.getElementById("userInput");
   const message = voiceText || input.value;
@@ -75,7 +71,6 @@ function sendMessage(voiceText = null) {
   const isPan = msg.includes("pan") || msg.includes("पैन");
   const isVoter = msg.includes("voter") || msg.includes("मतदाता");
 
-  // 🚦 Intent detection
   if (step === -1) {
     if (isPan) {
       currentForm = "PAN";
@@ -97,7 +92,6 @@ function sendMessage(voiceText = null) {
     return;
   }
 
-  // 📄 Collect PAN data
   if (currentForm === "PAN") {
     panFormData[`field${step + 1}`] = message;
     step++;
@@ -112,7 +106,6 @@ function sendMessage(voiceText = null) {
     }
   }
 
-  // 🗳️ Collect Voter data
   else if (currentForm === "VOTER") {
     voterFormData[`field${step + 1}`] = message;
     step++;
@@ -128,7 +121,6 @@ function sendMessage(voiceText = null) {
   }
 }
 
-// 💬 Add message
 function addMessage(text, type) {
   const chatBox = document.getElementById("chatBox");
   const msg = document.createElement("div");
@@ -138,7 +130,6 @@ function addMessage(text, type) {
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-// 🎤 Voice
 function startVoice() {
   const recognition = new webkitSpeechRecognition();
   recognition.lang = lang === "hi" ? "hi-IN" : "en-IN";
@@ -146,7 +137,6 @@ function startVoice() {
   recognition.start();
 }
 
-// 📤 Submit PAN (unchanged)
 function submitForm() {
   fetch("/generate-pdf", {
     method: "POST",
@@ -160,8 +150,7 @@ function submitForm() {
   .then(r => r.text())
   .then(msg => addMessage(msg, "bot"));
 }
-
-// 🟢 Aadhaar OCR → Auto‑Fill Chat (unchanged)
+)
 function uploadAadhaar() {
   const fileInput = document.getElementById("aadhaarFile");
 
@@ -179,7 +168,7 @@ function uploadAadhaar() {
     .then(res => res.json())
     .then(data => {
 
-      // ALWAYS show result
+
       addMessage("📄 Aadhaar OCR Result:", "bot");
 
       addMessage(
@@ -189,12 +178,12 @@ function uploadAadhaar() {
         "bot"
       );
 
-      // Fill detected fields only
+
       if (data.name) panFormData.field1 = data.name;
       if (data.dob) panFormData.field2 = data.dob;
       if (data.aadhaar) panFormData.field4 = data.aadhaar;
 
-      step = 2; // ask for mobile number
+      step = 2;
       addMessage("📱 Please enter your mobile number", "bot");
     })
     .catch(err => {

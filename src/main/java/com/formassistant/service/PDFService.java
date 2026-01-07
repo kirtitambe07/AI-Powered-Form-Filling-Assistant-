@@ -13,7 +13,6 @@ public class PDFService {
 
     public void generatePanPdf(Map<String, String> data) throws Exception {
 
-        // ✅ Save PDF to Downloads folder
         String userHome = System.getProperty("user.home");
         String filePath = userHome + "/Downloads/filled_pan.pdf";
 
