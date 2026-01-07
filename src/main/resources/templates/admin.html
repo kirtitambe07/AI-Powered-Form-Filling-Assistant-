@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+        h2 {
+            text-align: center;
+        }
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        .top-bar {
+            width: 90%;
+            margin: auto;
+            text-align: right;
+        }
+        a {
+            text-decoration: none;
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>📋 PAN Submissions</h2>
+
+<div class="top-bar">
+    <a href="/admin-logout">🚪 Logout</a>
+</div>
+
+<table>
+    <tr>
+        <th>Name</th>
+        <th>DOB</th>
+        <th>Mobile</th>
+        <th>Aadhaar</th>
+    </tr>
+    <tr th:each="p : ${submissions}">
+        <td th:text="${p.name}"></td>
+        <td th:text="${p.dob}"></td>
+        <td th:text="${p.mobile}"></td>
+        <td th:text="${p.aadhaar}"></td>
+    </tr>
+</table>
+
+</body>
+</html>
+

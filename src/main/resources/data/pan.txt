@@ -1,0 +1,4 @@
+PAN application requires Aadhaar, correct DOB, and valid mobile number.
+Name must match Aadhaar exactly.
+Mobile number must be 10 digits.
+
