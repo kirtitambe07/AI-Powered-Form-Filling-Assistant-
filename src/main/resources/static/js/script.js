@@ -150,7 +150,7 @@ function submitForm() {
   .then(r => r.text())
   .then(msg => addMessage(msg, "bot"));
 }
-)
+
 function uploadAadhaar() {
   const fileInput = document.getElementById("aadhaarFile");
 
