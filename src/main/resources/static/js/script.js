@@ -1,4 +1,4 @@
-
+console.log("JS Loaded Successfully");
 const urlParams = new URLSearchParams(window.location.search);
 const lang = urlParams.get("lang") || "en";
 
