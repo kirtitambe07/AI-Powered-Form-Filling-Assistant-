@@ -146,7 +146,7 @@ function submitForm() {
       "&dob=" + panFormData.field2 +
       "&mobile=" + panFormData.field3 +
       "&aadhaar=" + panFormData.field4
-  })
+  }
   .then(r => r.text())
   .then(msg => addMessage(msg, "bot"));
 }
